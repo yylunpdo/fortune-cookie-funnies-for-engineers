@@ -17,6 +17,7 @@ def main():
     line = LINE.strip()
     assert "\n" not in line, "entry must be a single line"
     assert len(line) <= MAX_CHARS, "entry exceeds 120 characters: %d" % len(line)
+    assert all(32 <= ord(c) < 127 for c in line), "entry must be plain ASCII text"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
